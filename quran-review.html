@@ -34,6 +34,7 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--g2)}
 .seg button{all:unset;cursor:pointer;padding:7px 16px;border-radius:999px;font-weight:600;font-size:15px;color:var(--mute)}
 .seg button[aria-pressed=true]{background:var(--green);color:#fff}
+.seg button[hidden]{display:none!important}
 .seg button:focus-visible{outline:2px solid var(--gold)}
 .bar .where{color:var(--mute);font-size:14px;margin-inline-start:auto}
 .main{display:grid;grid-template-columns:270px minmax(0,1fr);gap:36px;padding-block:24px 64px}
@@ -250,8 +251,9 @@ function render(){
   document.getElementById('mSum').setAttribute('aria-pressed', st.mode==='sum');
   document.getElementById('mQuiz').setAttribute('aria-pressed', st.mode==='quiz');
   const hasEx = !!(P().ex && P().ex.length), mEx = document.getElementById('mEx');
-  mEx.hidden = !hasEx; mEx.setAttribute('aria-pressed', st.mode==='ex');
   if (st.mode==='ex' && !hasEx) st.mode='sum';
+  mEx.hidden = !hasEx; mEx.setAttribute('aria-pressed', st.mode==='ex');
+  document.getElementById('mSum').setAttribute('aria-pressed', st.mode==='sum');
   st.mode==='sum' ? renderSum() : st.mode==='ex' ? renderEx() : renderQuiz();
   const h = '#'+st.part+'-'+(st.mode==='sum'?st.sec+1:st.mode); if (location.hash!==h) history.replaceState(null,'',h);
 }
