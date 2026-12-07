@@ -2,13 +2,13 @@
 <title>مراجعة علوم القرآن</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday study tool, calm and focused
    IDEA a mushaf-style revision notebook: green margin bands, gold marks for what is memorised
    PICTURE three progress tracks (before midterm, after midterm, tools), one bead per section, filled as you tick it
    COLOUR white ground, mushaf green ink-band, gold accent for done/answers; deep green night
-   TYPE Amiri 700 for headings, IBM Plex Sans Arabic for text
+   TYPE Noto Naskh Arabic 600 for headings and ayat, IBM Plex Sans Arabic for text
    LAYOUT laptop: green band with title + tracks, then section list on the right and the reading column; phone: band, chip strip, column */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1714);--ink:light-dark(#15221e,#e6eee9);--mute:light-dark(#5b6b65,#9db0a8);--green:light-dark(#0b5d46,#0b5d46);--g2:light-dark(#e9f3ef,#14261f);--g3:light-dark(#cfe3da,#21392f);--gold:light-dark(#b07a12,#e2b04a);--goldbg:light-dark(#fbf3e0,#2b2412);--line:light-dark(#dfe7e3,#24362f);--card:light-dark(#ffffff,#111e1a)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -17,13 +17,13 @@ body{background:var(--bg);color:var(--ink);font:16.5px/1.8 "IBM Plex Sans Arabic
 .pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
 .top{background:var(--green);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 28px);padding-bottom:26px}
 .wrap{max-width:1240px;margin:0 auto}
-.top h1{font:700 clamp(32px,4.6vw,48px)/1.15 Amiri,serif;margin:0 0 4px}
+.top h1{font:600 clamp(28px,3.8vw,40px)/1.3 'Noto Naskh Arabic',serif;margin:0 0 4px}
 .top p{margin:0 0 20px;color:#d6ebe3;font-size:15px}
 .tracks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .track{all:unset;cursor:pointer;display:block;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:14px 16px;color:#fff}
 .track[aria-selected=true]{background:#fff;color:#0b5d46;border-color:#fff}
 .track:focus-visible{outline:3px solid #f1c76a;outline-offset:2px}
-.track b{display:block;font:700 22px/1.2 Amiri,serif;color:inherit}
+.track b{display:block;font:600 18px/1.4 'IBM Plex Sans Arabic',sans-serif;color:inherit}
 .track small{font-size:13px;opacity:.85}
 .beads{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
 .bead{width:14px;height:14px;border-radius:50%;border:2px solid currentColor;opacity:.55}
@@ -41,24 +41,24 @@ body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area
 nav.list{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 96px);overflow:auto}
 nav.list button{all:unset;cursor:pointer;display:flex;gap:10px;align-items:flex-start;width:100%;padding:9px 12px;border-radius:9px;font-size:15px;line-height:1.5}
 nav.list button:hover{background:var(--g2)}
-nav.list button[aria-current=true]{background:var(--g2);color:var(--green);font-weight:700}
+nav.list button[aria-current=true]{background:var(--g2);color:var(--green);font-weight:600}
 :root[data-theme=dark] nav.list button[aria-current=true]{color:#8fd3b6}
 nav.list .dot{flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;border:2px solid var(--g3)}
 nav.list .dot.on{background:var(--gold);border-color:var(--gold)}
 article{max-width:860px}
-article h2{font:700 clamp(28px,3.4vw,38px)/1.25 Amiri,serif;margin:0 0 14px;color:var(--green)}
+article h2{font:600 clamp(24px,2.8vw,31px)/1.45 'Noto Naskh Arabic',serif;margin:0 0 14px;color:var(--green)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) article h2{color:#8fd3b6}}
 :root[data-theme=dark] article h2{color:#8fd3b6}
-article h3{font-size:18px;margin:26px 0 8px;padding-bottom:4px;border-bottom:2px solid var(--g3)}
+article h3{font-size:18px;font-weight:600;margin:26px 0 8px;padding-bottom:4px;border-bottom:2px solid var(--g3)}
 article p,article li{margin:0 0 8px}
 article ul{padding:0 20px 0 0;margin:0 0 8px}
 article li::marker{color:var(--gold)}
-b,strong{color:var(--gold);font-weight:700}
+b,strong{color:var(--gold);font-weight:600}
 .scroll{overflow-x:auto;margin:10px 0 16px;border:1px solid var(--line);border-radius:10px}
 table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.7}
-th{background:var(--g2);text-align:right;padding:9px 12px;font-weight:700}
+th{background:var(--g2);text-align:right;padding:9px 12px;font-weight:600}
 td{padding:9px 12px;border-top:1px solid var(--line);vertical-align:top}
-.done{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--gold);color:var(--gold);padding:8px 16px;border-radius:999px;font-weight:700;font-size:15px;margin-bottom:14px}
+.done{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;border:1.5px solid var(--gold);color:var(--gold);padding:8px 16px;border-radius:999px;font-weight:600;font-size:15px;margin-bottom:14px}
 .done[aria-pressed=true]{background:var(--gold);color:#fff}
 .pager{display:flex;justify-content:space-between;gap:12px;margin-top:34px;padding-top:18px;border-top:1px solid var(--line)}
 .btn{all:unset;cursor:pointer;padding:10px 18px;border-radius:10px;background:var(--g2);font-weight:600;font-size:15px;min-height:24px}
@@ -73,7 +73,7 @@ details.qa div{margin-top:8px;padding:8px 12px;background:var(--goldbg);border-r
 .meter i{display:block;height:100%;background:var(--gold)}
 .card{border:1px solid var(--line);border-radius:16px;padding:clamp(20px,4vw,36px);background:var(--card);min-height:300px;display:flex;flex-direction:column}
 .card .qn{color:var(--mute);font-size:14px;margin-bottom:8px}
-.card .q{font:700 clamp(21px,2.6vw,27px)/1.6 Amiri,serif}
+.card .q{font:500 clamp(19px,2.2vw,23px)/1.8 'Noto Naskh Arabic',serif}
 .card .ans{margin-top:18px;padding:14px 16px;background:var(--goldbg);border-radius:10px;border-right:4px solid var(--gold)}
 .card .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:22px}
 .tag{font-size:13px;padding:2px 10px;border-radius:999px;background:var(--g2)}
@@ -86,7 +86,7 @@ details.qa div{margin-top:8px;padding:8px 12px;background:var(--goldbg);border-r
 .opt.ok{border-color:#2f8f5b;background:light-dark(#e6f4ec,#163325)}
 .opt.no{border-color:#c0453a;background:light-dark(#fbe9e7,#3a1a17)}
 .opt[disabled]{cursor:default}
-.ayah{font:700 clamp(22px,2.8vw,28px)/1.9 Amiri,serif}
+.ayah{font:500 clamp(21px,2.4vw,25px)/2 'Noto Naskh Arabic',serif}
 .ayah mark{background:none;color:var(--gold);text-decoration:underline 2px;text-underline-offset:6px}
 .src{display:block;margin-top:8px;font-size:13px;color:var(--mute)}
 @media (max-width:860px){.main{grid-template-columns:minmax(0,1fr);gap:14px;padding-block:16px 56px}nav.list{display:none}#sel{display:block}.mq #sel{display:none}}
@@ -99,7 +99,7 @@ details.qa div{margin-top:8px;padding:8px 12px;background:var(--goldbg);border-r
  .track b{font:600 14px/1.3 "IBM Plex Sans Arabic",sans-serif}.track .lg,.beads{display:none}.track .sh{display:inline}
  .track small{display:block;font-size:12px;margin-top:2px}
  .bar{padding-block:8px}.seg{width:100%}.seg button{flex:1;text-align:center;padding:7px 6px;font-size:14px}.bar .where{display:none}
- article h2{font-size:25px;margin-bottom:10px}article h3{font-size:17px;margin-top:20px}
+ article h2{font-size:22px;margin-bottom:10px}article h3{font-size:17px;margin-top:20px}
  .done{padding:6px 14px;font-size:14px;margin-bottom:10px}
  .card{min-height:0;padding:18px;border-radius:14px}.qhead{font-size:13px}.qhead .btn{padding:7px 12px;font-size:13px}
  .pager .btn{padding:9px 14px}
@@ -109,8 +109,8 @@ details.qa div{margin-top:8px;padding:8px 12px;background:var(--goldbg);border-r
  .stack,.stack tbody{display:block}.stack thead{display:none}
  .stack tr{display:block;border:1px solid var(--line);border-inline-start:4px solid var(--green);border-radius:12px;margin:0 0 12px;background:var(--card);overflow:hidden}
  .stack td{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:start;padding:11px 14px;border-top:1px dashed var(--g3);font-size:15px;line-height:1.75}
- .stack td:first-child{border-top:0;background:var(--g2);font-weight:700;font-size:16px}
- .stack td::before{content:attr(data-l);font-size:12px;line-height:1.5;font-weight:700;color:var(--green);background:var(--g2);border:1px solid var(--g3);border-radius:6px;padding:3px 6px;text-align:center;margin-top:2px}
+ .stack td:first-child{border-top:0;background:var(--g2);font-weight:600;font-size:16px}
+ .stack td::before{content:attr(data-l);font-size:12px;line-height:1.5;font-weight:600;color:var(--green);background:var(--g2);border:1px solid var(--g3);border-radius:6px;padding:3px 6px;text-align:center;margin-top:2px}
  .stack td:first-child::before{background:var(--green);color:#fff;border-color:var(--green)}
  :root[data-theme=dark] .stack td::before{color:#8fd3b6}
 }
